@@ -24,3 +24,14 @@ function syncCoverMotion(){cover.classList.toggle('is-paused',manualPause||!cove
 motionToggle.addEventListener('click',()=>{manualPause=!manualPause;syncCoverMotion()});
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{coverVisible=entries[0].isIntersecting;syncCoverMotion()}).observe(cover);
 document.addEventListener('visibilitychange',syncCoverMotion);if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',syncCoverMotion);syncCoverMotion();
+
+// v0.5: scroll-driven portrait changes and fade through darkness.
+const storySteps=[...document.querySelectorAll('.story-step')], poses=[...document.querySelectorAll('.pose')], passage=document.querySelector('.time-passage');
+let activePose='skepticism';
+function updatePrologue(){
+ const line=innerHeight*(innerWidth<=600?.69:.52);let key='skepticism';
+ for(const step of storySteps){if(step.getBoundingClientRect().top<=line)key=step.dataset.pose;else break;}
+ if(key!==activePose){poses.forEach(img=>img.classList.toggle('is-active',img.dataset.image===key));activePose=key;}
+ if(passage){const r=passage.getBoundingClientRect();const t=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/(innerHeight*.9)));passage.style.setProperty('--cemetery-alpha',reduceMotion.matches?1:Math.max(0,(t-.25)/.75));}
+}
+let proTick=false;addEventListener('scroll',()=>{if(!proTick){proTick=true;requestAnimationFrame(()=>{updatePrologue();proTick=false;});}},{passive:true});addEventListener('resize',updatePrologue);updatePrologue();
