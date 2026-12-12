@@ -7,3 +7,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();menu.fo
 document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
 function update(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';let active=null;for(const c of chapters){if(c.getBoundingClientRect().top<=innerHeight*.42)active=c;else break;}document.body.dataset.theme=active?active.id:'cover';era.textContent=active?active.dataset.era:'Вне времени';for(const a of nav.querySelectorAll('[data-section]')){const on=active&&a.dataset.section===active.id;a.classList.toggle('active',!!on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{update();ticking=false});ticking=true}},{passive:true});addEventListener('resize',update);update();
+
+// v0.4: independent petal sprites, paused when the cover is off screen.
+const cover=document.querySelector('.cover'), petalLayer=cover.querySelector('.cover-petals'), motionToggle=cover.querySelector('.motion-toggle');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let manualPause=false, coverVisible=true;
+const petalCount=12;
+for(let i=0;i<18;i++){
+ const node=document.createElement('span');node.className='cover-petal';
+ const rand=(min,max)=>min+Math.random()*(max-min);
+ const duration=rand(13,25);
+ for(const [key,value] of Object.entries({x:rand(0,100)+'%',size:rand(20,65)+'px',duration:duration+'s',delay:-rand(0,duration)+'s',drift:rand(-115,115)+'px',spin:rand(3,8)+'s',alpha:rand(.35,.8)}))node.style.setProperty('--'+key,value);
+ const img=document.createElement('img');img.src='assets/images/cover/petal-'+String(i%petalCount+1).padStart(2,'0')+'.webp';img.alt='';node.append(img);petalLayer.append(node);
+}
+function syncCoverMotion(){cover.classList.toggle('is-paused',manualPause||!coverVisible||reduceMotion.matches||document.hidden);motionToggle.setAttribute('aria-pressed',String(manualPause));motionToggle.setAttribute('aria-label',manualPause?'Возобновить анимацию лепестков':'Приостановить анимацию лепестков');motionToggle.textContent=manualPause?'▶':'Ⅱ';}
+motionToggle.addEventListener('click',()=>{manualPause=!manualPause;syncCoverMotion()});
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{coverVisible=entries[0].isIntersecting;syncCoverMotion()}).observe(cover);
+document.addEventListener('visibilitychange',syncCoverMotion);if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',syncCoverMotion);syncCoverMotion();
