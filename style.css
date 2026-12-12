@@ -55,7 +55,7 @@ body::before,body::after{background-size:70px 120px,100% 100%;background-positio
 /* v0.4 — layered opening scene */
 .hero.cover{overflow:hidden;min-height:100svh;padding:112px 24px 70px;background:#11090b;isolation:isolate;color:#f2d5a9}
 .hero.cover:before,.hero.cover:after{display:none}
-.cover-art{position:absolute;inset:61px 0 0;z-index:-3;background:linear-gradient(to bottom,transparent 70%,#110f13),url('assets/images/cover/background.webp') center center/cover no-repeat;animation:cover-light 2s ease-out both}
+.cover-art{position:absolute;inset:61px 0 0;z-index:-3;background:linear-gradient(to bottom,transparent 70%,#110f13),url('./background.webp') center center/cover no-repeat;animation:cover-light 2s ease-out both}
 .cover-art:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#17080b66 0%,#17080b22 48%,transparent 73%)}
 .cover-petals{position:absolute;inset:61px 0 0;overflow:hidden;pointer-events:none;z-index:-1}
 .cover-petal{position:absolute;top:-15%;left:var(--x);width:var(--size);opacity:0;animation:petal-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}

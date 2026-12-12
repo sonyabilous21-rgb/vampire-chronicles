@@ -18,7 +18,7 @@ for(let i=0;i<18;i++){
  const rand=(min,max)=>min+Math.random()*(max-min);
  const duration=rand(13,25);
  for(const [key,value] of Object.entries({x:rand(0,100)+'%',size:rand(20,65)+'px',duration:duration+'s',delay:-rand(0,duration)+'s',drift:rand(-115,115)+'px',spin:rand(3,8)+'s',alpha:rand(.35,.8)}))node.style.setProperty('--'+key,value);
- const img=document.createElement('img');img.src='assets/images/cover/petal-'+String(i%petalCount+1).padStart(2,'0')+'.webp';img.alt='';node.append(img);petalLayer.append(node);
+ const img=document.createElement('img');img.src='./petal-'+String(i%petalCount+1).padStart(2,'0')+'.webp';img.alt='';node.append(img);petalLayer.append(node);
 }
 function syncCoverMotion(){cover.classList.toggle('is-paused',manualPause||!coverVisible||reduceMotion.matches||document.hidden);motionToggle.setAttribute('aria-pressed',String(manualPause));motionToggle.setAttribute('aria-label',manualPause?'Возобновить анимацию лепестков':'Приостановить анимацию лепестков');motionToggle.textContent=manualPause?'▶':'Ⅱ';}
 motionToggle.addEventListener('click',()=>{manualPause=!manualPause;syncCoverMotion()});
