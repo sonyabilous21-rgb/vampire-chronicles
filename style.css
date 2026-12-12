@@ -21,3 +21,33 @@ body:not([data-theme])::before,body:not([data-theme])::after,body[data-theme="co
 @media(max-width:900px){body::before,body::after{width:24px;left:5px}body::after{left:auto;right:5px}.chapter{padding-inline:48px}}
 @media(max-width:600px){body::before,body::after{width:6px;left:0;box-shadow:none;border:0}body::after{left:auto;right:0}.chapter{padding-inline:22px}.fact{padding:27px 24px 30px;margin:2.4rem auto}.fact p{font-size:16px}.fact .eyebrow{font-size:10px}.hero h1{overflow-wrap:normal}}
 @media(prefers-reduced-motion:reduce){body::before,body::after,.top,.progress div{transition:none}}
+
+/* v0.3 — book typography, museum labels and continuous chapter transitions */
+.voice{text-align:justify;text-indent:1.5em;hyphens:auto;overflow-wrap:break-word}
+.chapter{background-image:none;padding-block:clamp(42px,6vw,82px)}
+.chapter-transition{height:clamp(100px,17vw,220px);background:linear-gradient(to bottom,var(--from),var(--to));display:flex;align-items:center;justify-content:center;position:relative;padding-inline:45px;color:#c5a98b}
+.chapter-transition span{display:flex;align-items:center;justify-content:center;gap:18px;width:min(330px,68vw);font-size:25px;line-height:1}
+.chapter-transition span::before,.chapter-transition span::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor)}
+.chapter-transition span::after{transform:scaleX(-1)}
+.chapter-head{border-top:0;padding-top:0}
+/* Museum object label: the upper frame is a typographic exhibit until media is supplied. */
+.fact{width:min(100%,440px);max-width:440px;margin:3.3rem auto;padding:24px 30px 32px;text-align:left;background:#eee3cf;color:#342b25;border:1px solid #9a8060;outline:none;box-shadow:0 12px 35px #0005,inset 0 0 0 5px #f7efdf,inset 0 0 0 6px #b7a184;}
+.fact::before,.fact::after{display:none}
+.fact .eyebrow{max-width:none;margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid #b6a48b;text-align:left;color:#72533e;font-size:10px}
+.exhibit-visual{height:155px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#f3e8d2,#cdbb9c);border:1px solid #ad9474;overflow:hidden}
+.exhibit-visual::before{content:"";position:absolute;inset:9px;border:1px solid #a48b6a;pointer-events:none}
+.exhibit-motif{z-index:1;display:grid;justify-items:center;gap:4px;color:#674c3a}
+.exhibit-motif span{font:40px/1 Georgia,serif}.exhibit-motif b{font:normal 30px/1.2 Georgia,serif;letter-spacing:.04em}
+.exhibit-film .exhibit-visual{background:radial-gradient(ellipse,#d8d2c7,#9d9990)}
+.exhibit-caption{padding:18px 0 14px;border-bottom:1px solid #b6a48b;margin-bottom:15px}
+.exhibit-caption h3{margin:0 0 3px;color:#35271f;font:normal 27px/1.12 Georgia,serif}
+.exhibit-caption>span{font:11px/1.5 Arial,sans-serif;color:#735d4d}
+.fact p{font:16px/1.6 Arial,sans-serif;margin:0;text-align:left;text-indent:0;color:#342b25}
+/* chapter-specific decorative silhouettes, low contrast and outside the text */
+body[data-theme="folklore"]{--frame-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='130' viewBox='0 0 70 130'%3E%3Cg fill='none' stroke='%23b2a16b' stroke-opacity='.48' stroke-width='1'%3E%3Cpath d='M35 130V0M35 98Q8 89 9 65Q34 75 35 98M35 75Q62 65 61 43Q36 53 35 75M35 44Q8 35 11 15Q34 21 35 44M35 24Q56 17 58 2Q38 5 35 24'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-theme="literature"],body[data-theme="epilogue"]{--frame-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120' viewBox='0 0 80 120'%3E%3Cg fill='none' stroke='%23d6ad77' stroke-opacity='.55'%3E%3Cpath d='M40 0C40 30 9 22 9 47S42 74 40 60S71 22 71 47S40 90 40 120M40 15Q10 10 16 32Q31 39 40 15M40 105Q70 110 64 88Q49 81 40 105'/%3E%3Cpath d='M40 49l8 11-8 11-8-11z'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-theme="cinema"]{--frame-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='100'%3E%3Cg fill='none' stroke='%23c9cbd0' stroke-opacity='.48'%3E%3Crect x='14' y='4' width='36' height='92' rx='2'/%3E%3Cpath d='M14 50H50'/%3E%3C/g%3E%3Cg fill='%23c9cbd0' fill-opacity='.38'%3E%3Crect x='3' y='8' width='7' height='10' rx='1'/%3E%3Crect x='54' y='8' width='7' height='10' rx='1'/%3E%3Crect x='3' y='58' width='7' height='10' rx='1'/%3E%3Crect x='54' y='58' width='7' height='10' rx='1'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-theme="modern"]{--frame-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120'%3E%3Cg fill='none' stroke='%2393bac8' stroke-opacity='.38'%3E%3Cpath d='M40 2L8 62H24L4 100H76L56 62H72Z M40 100V120'/%3E%3C/g%3E%3C/svg%3E")}
+body::before,body::after{background-size:70px 120px,100% 100%;background-position:center top;opacity:.76}
+@media(max-width:900px){body::before,body::after{background-size:32px 64px,100% 100%}}
+@media(max-width:600px){.voice{text-align:justify;text-indent:1.5em;font-size:18px}.fact{padding:22px 23px 26px;margin:2.5rem auto}.exhibit-visual{height:125px}.exhibit-caption h3{font-size:24px}.chapter-transition{height:110px}.chapter{padding-block:42px}}
