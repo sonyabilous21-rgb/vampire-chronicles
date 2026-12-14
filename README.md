@@ -103,3 +103,18 @@ Cormorant Garamond, Oranienbaum и Forum загружаются с Google Fonts.
 
 ### v0.15.2
 HD gallery composite from original portraits; non-overlapping rose poses; inset study and gradual closing fade.
+
+
+## v0.16
+Новая горизонтальная иллюстрация акта I; компактная типографика, карточки и разворот; удалены костюм Одри и справка о Дракуле 1897. Заголовки выполнены в CAT Hohenzollern как SVG-контуры (Peter Wiegel, SIL OFL, исходный файл предоставлен автором проекта).
+Превью прессы и три киноизображения локально вырезаны из ранее предоставленных скриншотов, поэтому качество ограничено. Для отсутствующих кадров — временные текстовые карточки. Пять видеоссылок заменены на найденные страницы Rutube, воспроизведение не проверено. Точная сцена сияющей кожи остаётся на YouTube. Права на публикацию современных кинофотографий и обложек нужно подтвердить.
+
+## v0.16.1
+- Expanded cemetery illustration, recalibrated book overlays, justified historical paragraphs, restored original video destinations.
+- Local backup artwork for missing media: Anne Rice book cover (screenshot), Twilight press covers, and meadow screenshot crop. These are not original trailer thumbnails; optional original images load only when reachable. Existing local film images retained.
+- Third magazine cover unchanged: original high-resolution image could not be downloaded. Public reuse permissions not verified. Browser visual test not performed.
+
+## v0.16.2
+- Новый фон раскрытой книги без орнамента, портрет и титульный лист остаются отдельными HTML-элементами с кликабельными ссылками.
+- Локальные press-3.webp и media-shadows.webp заменены изображениями, предоставленными автором проекта; сохранены ссылки и механика. Права на публикацию современных изображений не проверены.
+- Остальные материалы и оформление не изменены.

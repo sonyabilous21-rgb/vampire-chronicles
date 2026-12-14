@@ -154,3 +154,10 @@ let a3Tick=false;addEventListener('scroll',()=>{if(!a3Tick){a3Tick=true;requestA
  }
  function request(){if(!queued){queued=true;requestAnimationFrame(render)}}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);wall.addEventListener('load',request);reduceMotion.addEventListener?.('change',request);request();
 })();
+
+// Optional originals: retain local artwork when a third-party host is unavailable.
+document.querySelectorAll('img[data-optional-preview]').forEach(img=>{
+ const probe=new Image();
+ probe.onload=()=>{if(probe.naturalWidth>120){img.src=probe.src;img.alt=img.dataset.previewAlt;img.parentElement.querySelector('.preview-note')?.remove();}};
+ probe.src=img.dataset.optionalPreview;
+});

@@ -521,3 +521,20 @@ body:has(#epilogue) main{background:#110d11}
 #epilogue .ep-fade-bridge{height:clamp(120px,24vh,240px);margin:0 calc(-1 * var(--ep-edge));background:linear-gradient(to bottom,#28171d 0%,#24151b 30%,#1a1116 67%,#110d11 100%)}
 #epilogue .ep-end-scroll{background:#110d11}
 @media(prefers-reduced-motion:reduce){.ep-rose-stack .ep-smile{visibility:visible!important}.ep-rose-stack img:first-child{visibility:hidden!important}.ep-fade-bridge{height:80px!important}}
+
+/* v0.16 final typography and media */
+.custom-title{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1!important;letter-spacing:0!important}.custom-title img{display:block;width:100%;height:auto;max-height:1.13em;object-fit:contain;filter:drop-shadow(0 3px 8px #0007)}.custom-title img.title-middle{max-height:.65em}.custom-title img.title-last{max-height:.85em}.cover .custom-title{max-width:1000px;margin-inline:auto}.ep-credits .custom-title{max-width:1000px;margin-inline:auto}
+.voice,.a2-marx-text .voice,.ep-rose-text .voice{font-size:clamp(17px,1.9vw,20px);line-height:1.65}.a1-fact,.a3-fact,.a4-fact{width:94%;max-width:960px;margin:2.4rem auto;padding:clamp(16px,2.7vw,34px);gap:clamp(14px,2.8vw,32px);align-items:center}.a1-fact p,.a3-fact p,.a4-fact p{font-size:clamp(16px,1.65vw,20px);line-height:1.48;margin:.65em 0}.a1-fact .a1-archive img,.a3-fact .a3-archive img{max-height:340px}.a2-carmilla-fact .a1-archive img{max-height:260px}.a1-arrival{max-width:1000px}.a1-arrival img{max-height:none;aspect-ratio:16/9;object-fit:contain}.a2-pages{inset:10% 16.5% 25%;gap:15%;align-items:start}.a2-pages img{height:clamp(60px,23vw,255px);max-width:100%;object-fit:contain}.a2-pages figcaption{margin-top:5px;line-height:1.25}.a4-mag>img,.a4-mag:nth-child(3)>img{object-fit:contain;aspect-ratio:3/4}.local-video-card{display:grid;place-items:center;min-height:100%;padding:12px;text-align:center;background:radial-gradient(ellipse,#44353d,#101014 80%);color:#e8d8c0;font-size:clamp(12px,2vw,24px)}.a4-tv .local-video-card{font-size:clamp(9px,1vw,15px);padding-bottom:22px}.a3-film-still:has(.local-video-card) .a3-still-caption{background:#121015e8}.a3-film-still:has(.local-video-card) .local-video-card{padding-bottom:65px}
+@media(max-width:700px){.voice,.a2-marx-text .voice,.ep-rose-text .voice{font-size:17px;line-height:1.55}.a1-fact,.a3-fact,.a4-fact{width:100%;padding:16px;gap:15px}.a2-pages{inset:10% 15% 24%;gap:12%}.a2-pages img{height:23vw}}
+
+/* v0.16.1 — final layout refinement */
+.act1 .chapter-content > .a1-arrival{width:calc(100vw - 2 * clamp(44px,calc(8vw + 10px),140px));max-width:none;position:relative;left:50%;transform:translateX(-50%);margin:2rem 0 3rem}
+.act1 .a1-arrival img{width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:16/9}
+.a2-layer{container-type:inline-size}
+.a2-pages{inset:16.5% 19% 21%;gap:9%;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.a2-pages img{height:32cqw;max-height:none;max-width:100%;object-fit:contain}
+.a2-pages figcaption{margin-top:5px;line-height:1.25;font-size:clamp(8px,1.35cqw,14px)}
+.chapter :is(.fact,.a1-fact,.a2-fact,.a3-fact,.a4-fact) p{text-align:justify!important;text-align-last:auto;hyphens:auto}
+.preview-note{position:absolute;top:3px;left:3px;max-width:95%;padding:3px 5px;background:#111d;color:#fff;font:10px/1.2 Arial,sans-serif;z-index:2;font-style:normal}
+.a4-tv .preview-note{font-size:8px}.a3-film-still,.a4-still{position:relative}
+@media(max-width:700px){.act1 .chapter-content > .a1-arrival{width:calc(100vw - 48px)}.a2-pages{inset:16.5% 19% 21%;gap:9%}.a2-pages img{height:32cqw}}
