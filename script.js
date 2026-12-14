@@ -127,3 +127,30 @@ function updateAct3(){
  } }
 }
 let a3Tick=false;addEventListener('scroll',()=>{if(!a3Tick){a3Tick=true;requestAnimationFrame(()=>{updateAct3();a3Tick=false;});}},{passive:true});addEventListener('resize',updateAct3);reduceMotion.addEventListener?.('change',updateAct3);updateAct3();
+
+// Act IV — cinematic film-to-digital transition, then synchronized screen and reactions.
+(()=>{const transition=document.querySelector('.a4-transition');if(transition&&!reduceMotion.matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){transition.classList.add('is-live');observer.disconnect()}},{threshold:.32});observer.observe(transition)}})();
+(()=>{const root=document.querySelector('.a4-reactions');if(!root)return;const pin=root.querySelector('.a4-sticky'),steps=[...root.querySelectorAll('.a4-step')],frames=[...root.querySelectorAll('.a4-frame')],poses=[...root.querySelectorAll('.a4-pose')],buttons=[...root.querySelectorAll('[data-a4-pick]')],subtitle=root.querySelector('.a4-subtitle');let active=-1,queued=false;function select(i){if(i===active)return;active=i;frames.forEach((f,j)=>f.classList.toggle('active',j===i));poses.forEach((f,j)=>f.classList.toggle('active',j===i));buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));subtitle.textContent=steps[i].textContent;pin.classList.remove('glitch');void pin.offsetWidth;pin.classList.add('glitch')}function tick(){queued=false;const y=innerHeight*.45;let i=0;steps.forEach((s,j)=>{if(s.getBoundingClientRect().top<=y)i=j});select(i)}function request(){if(!queued){queued=true;requestAnimationFrame(tick)}}buttons.forEach((b,i)=>b.addEventListener('click',()=>{steps[i].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});select(i)}));addEventListener('scroll',request,{passive:true});addEventListener('resize',request);select(0);request();const grid=document.querySelector('.a4-mag-grid');if(grid&&'IntersectionObserver'in window){grid.classList.add('animated');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){[...grid.children].forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),i*180));observer.disconnect()}}),{threshold:.15});observer.observe(grid)}})();
+
+// v0.15 — scroll-driven gallery, two rose poses and cinematic closing.
+(()=>{
+ const ep=document.querySelector('#epilogue');if(!ep)return;
+ const gallery=ep.querySelector('.ep-gallery-scroll'),gp=gallery.querySelector('.ep-gallery-pin'),win=gallery.querySelector('.ep-gallery-window'),wall=gallery.querySelector('.ep-wall'),label=gallery.querySelector('.ep-gallery-label'),steps=[...gallery.querySelectorAll('.ep-gallery-step')];
+ const rose=ep.querySelector('.ep-rose-scroll'),smile=rose.querySelector('.ep-smile'),last=rose.querySelector('.ep-rose-text .voice:last-child'),end=ep.querySelector('.ep-end-scroll'),pin=end.querySelector('.ep-end-pin'),credits=end.querySelector('.ep-credits');
+ const centers=[311,640,970,1298,1626].map(x=>x/1920);let queued=false,active=-1;
+ function progressOf(el,sticky){return clamp(((parseFloat(getComputedStyle(sticky).top)||0)-el.getBoundingClientRect().top)/Math.max(1,el.offsetHeight-sticky.offsetHeight));}
+ function render(){queued=false;if(reduceMotion.matches){credits.classList.add('is-ready');return;}
+  for(const shot of ep.querySelectorAll('.ep-wide')){const r=shot.getBoundingClientRect();shot.style.setProperty('--ep-zoom',1+.045*clamp((innerHeight-r.top)/(innerHeight+r.height)));}
+  const p=progressOf(gallery,gp),q=p*4,i=Math.min(4,Math.round(q)),j=Math.min(3,Math.floor(q)),t=smoothstep(.35,.65,q-j),center=centers[j]*(1-t)+centers[j+1]*t;
+  // Keep the selected frame centered, including the first and last portraits.
+  const view=win.clientWidth,h=win.clientHeight,ratio=wall.naturalWidth/wall.naturalHeight||2.5;
+  const width=Math.max(view*3.15,h*ratio*1.35),height=width/ratio;
+  wall.style.width=width+'px';wall.style.height=height+'px';
+  wall.style.transform=`translate(${view/2-center*width}px,${h/2-height*.465}px)`;
+  if(i!==active){active=i;label.querySelector('span').textContent=steps[i].querySelector('span').textContent;label.querySelector('p').textContent=steps[i].querySelector('p').textContent;}
+  rose.classList.toggle('ep-show-smile',(innerHeight-last.getBoundingClientRect().top)/innerHeight > .35);
+  const f=progressOf(end,pin),a=smoothstep(0,.22,f)*(1-smoothstep(.55,.84,f)),c=smoothstep(.73,.96,f);pin.style.setProperty('--end-art',a);pin.style.setProperty('--end-scale',1+.065*f);pin.style.setProperty('--end-shade',smoothstep(.38,.75,f));pin.style.setProperty('--end-credits',c);pin.style.setProperty('--end-offset',`${(1-c)*15}px`);credits.classList.toggle('is-ready',c>.75);credits.querySelector('a').tabIndex=c>.75?0:-1;
+  end.querySelectorAll('.ep-petals img').forEach((im,k)=>{const u=clamp((f-k*.025)/.50);im.style.opacity=String(smoothstep(0,.12,u)*(1-smoothstep(.7,1,u))*.7);im.style.transform=`translate(${Math.sin(k*2+u*5)*45}px,${u*innerHeight*1.22}px) rotate(${u*190+k*35}deg)`;});
+ }
+ function request(){if(!queued){queued=true;requestAnimationFrame(render)}}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);wall.addEventListener('load',request);reduceMotion.addEventListener?.('change',request);request();
+})();
